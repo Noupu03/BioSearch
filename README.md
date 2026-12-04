@@ -1,5 +1,55 @@
-호서대 게임소프트웨어 학과
+# BioSearch
 
-게임프로젝트 과목 결과물
+호서대 게임소프트웨어 학과 게임프로젝트 과목 결과물입니다.
 
-기획 내용은 여기 있습니다https://drive.google.com/drive/folders/16m7amFwpBteFPtidegcDVgXLZhoP7-ge?usp=drive_link
+플레이어는 검사실의 컴퓨터에서 **BioSearch 시스템**으로 피검사자를 조사하고, **수용**할지 **방출**할지 판정합니다.
+
+- 기획 자료: https://drive.google.com/drive/folders/16m7amFwpBteFPtidegcDVgXLZhoP7-ge?usp=drive_link
+
+## 게임 흐름
+
+1. 컴퓨터 화면의 가상 OS 에서 파일 탐색기, 명령창, 메신저, 부품 확인 화면을 씁니다.
+2. 메신저로 오는 지시를 확인하고, 파일과 부품을 살펴 이상을 찾아 체크합니다.
+3. 이상이 없다고 판단하면 **수용**, 있다고 판단하면 **방출**합니다.
+4. 판정하면 다음 피검사자로 넘어갑니다. 틀린 판정은 정신력(100)을 40 깎고, 0이 되면 게임 오버입니다.
+5. 제한 시간(60초) 안에 판정하지 못해도 게임 오버입니다.
+
+## 조작
+
+| 동작 | 입력 |
+|---|---|
+| 확대 시점 / 기본 시점 | `W` / `S` |
+| 좌우 둘러보기 (기본 시점에서) | `A` / `D` |
+| 버튼·창·물건 선택 | 마우스 좌클릭 |
+| 파일 열기 | 더블클릭 |
+| 파일 체크 | 우클릭 |
+
+### 명령창
+
+| 명령 | 하는 일 |
+|---|---|
+| `help` | 명령 목록 |
+| `scan 폴더명` | 폴더의 이상 검사 |
+| `extense 파일명 새확장자` | 파일 확장자 변경 |
+| `clear` | 기록 지우기 |
+
+## 실행
+
+1. Unity **6000.0.43f1** (URP)
+2. 모델 등 큰 파일은 Git LFS 를 씁니다: `git lfs install` 후 `git lfs pull`
+3. `Assets/Scenes/StartScene.unity` 를 열고 Play
+
+## 코드 구성
+
+| 폴더 | 내용 |
+|---|---|
+| `Assets/Scripts/OS Script` | 가상 OS: 창, 작업 표시줄, 게임 내 시간, 메신저 |
+| `Assets/Scripts/Window Script` | 파일 탐색기, 명령창 |
+| `Assets/Scripts/Xray Window Script` | 부품 확인 화면 |
+| `Assets/Scripts/Select Script` | 수용·방출 판정 |
+| `Assets/cms` | 시점 전환, 팩스, 정신력·제한 시간·게임 오버 |
+| `Assets/Audios` | 효과음 |
+
+## 이후 작업 브랜치
+
+[`11.26.ssh`](../../tree/11.26.ssh) 브랜치(2025-12-12)에는 날짜별 채점과 팩스 결과 표시, 날짜 건너뛰기, 미니게임 등 이후 작업이 있으며 `main` 에는 합쳐지지 않았습니다.
